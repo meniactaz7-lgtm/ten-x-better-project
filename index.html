@@ -1,266 +1,225 @@
-<!DOCTYPE html>
-<html>
+    <!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Zambian Class System</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Zambian Class System</title>
 
-<style>
-body{
-font-family:Arial, sans-serif;
-margin:0;
-background:#f1f5f9;
-}
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f1f5f9; color: #334155; }
+        .container { max-width: 1000px; margin: auto; padding: 20px; }
+        .card { background: white; padding: 25px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        
+        h1 { text-align: center; color: #1e3a8a; margin-bottom: 10px; }
+        .center { text-align: center; }
 
-.container{
-max-width:1000px;
-margin:auto;
-padding:20px;
-}
+        /* IMAGE STYLING */
+        .welcome-img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 15px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border: 3px solid #fff;
+        }
 
-.card{
-background:white;
-padding:20px;
-border-radius:10px;
-margin-bottom:20px;
-box-shadow:0 4px 10px rgba(0,0,0,0.05);
-}
+        button { padding: 12px 20px; background: #1e3a8a; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #1e40af; transform: scale(1.02); }
+        .btn-delete { background: #ef4444; padding: 5px 10px; font-size: 12px; }
 
-h1{
-text-align:center;
-color:#1e3a8a;
-}
+        select, input { padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; margin: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th { background: #1e3a8a; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
 
-button{
-padding:10px 15px;
-background:#1e3a8a;
-color:white;
-border:none;
-border-radius:6px;
-cursor:pointer;
-margin:5px 0;
-}
+        /* ECZ Colors */
+        .grade-good { color: #059669; font-weight: bold; } 
+        .grade-mid { color: #d97706; font-weight: bold; }  
+        .grade-bad { color: #dc2626; font-weight: bold; }  
 
-select,input{
-padding:8px;
-border-radius:6px;
-border:1px solid #ccc;
-margin:5px 0;
-}
-
-table{
-width:100%;
-border-collapse:collapse;
-}
-
-th{
-background:#1e3a8a;
-color:white;
-padding:10px;
-}
-
-td{
-padding:8px;
-border-bottom:1px solid #ddd;
-}
-
-.grade-good{color:green;font-weight:bold;}
-.grade-mid{color:orange;font-weight:bold;}
-.grade-bad{color:red;font-weight:bold;}
-
-#saveMessage{
-color:green;
-font-weight:bold;
-}
-
-</style>
+        .hidden { display: none; }
+    </style>
 </head>
-
 <body>
 
 <div class="container">
 
-<h1>📚 Smart Zambian Class System</h1>
+    <div id="homeScreen" class="card center">
+        <h1>📚 Welcome to Smart Zambian Class System</h1>
+        <p>Track your class performance easily using ECZ grading standards.</p>
+        
+        <img src="classroom.jpg" alt="Zambian Classroom" class="welcome-img">
+        
+        <div style="margin-top: 30px;">
+            <button onclick="enterClass()" style="font-size: 1.3rem; padding: 15px 50px;">Enter Class</button>
+        </div>
+    </div>
 
-<div class="card">
-<h3>Add Student</h3>
+    <div id="classScreen" class="hidden">
+        <div class="card">
+            <h3>Add New Student</h3>
+            <input type="text" id="studentName" placeholder="Student Full Name">
+            <select id="gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+            <button onclick="addStudent()">Add Student</button>
+            
+            <div style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px;">
+                <select id="subject" onchange="loadData()">
+                    <option>Mathematics</option>
+                    <option>English Language</option>
+                    <option>Science</option>
+                    <option>Social Studies</option>
+                </select>
+                <select id="term" onchange="loadData()">
+                    <option>Term 1</option>
+                    <option>Term 2</option>
+                    <option>Term 3</option>
+                </select>
+            </div>
+        </div>
 
-<input type="text" id="studentName" placeholder="Student Name">
+        <div class="card" style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Gender</th>
+                        <th>Score</th>
+                        <th>Grade</th>
+                        <th>Remark</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="table"></tbody>
+            </table>
+        </div>
 
-<select id="gender">
-<option value="Male">Male</option>
-<option value="Female">Female</option>
-</select>
-
-<button onclick="addStudent()">Add Student</button>
-
-<br><br>
-
-<select id="subject" onchange="loadData()">
-<option>Mathematics</option>
-<option>English</option>
-<option>Science</option>
-<option>Social Studies</option>
-</select>
-
-<select id="term" onchange="loadData()">
-<option>Term 1</option>
-<option>Term 2</option>
-<option>Term 3</option>
-</select>
-
-</div>
-
-<div class="card">
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Gender</th>
-<th>Score</th>
-<th>Grade</th>
-<th>Remark</th>
-</tr>
-</thead>
-<tbody id="table"></tbody>
-</table>
-</div>
-
-<div class="card">
-<h3>Class Average</h3>
-<canvas id="chart" height="120"></canvas>
-</div>
-
-<div class="card" style="text-align:center;">
-<button onclick="manualSave()">Save Class Data</button>
-<button onclick="exportCSV()">Export to Excel</button>
-<button onclick="window.print()">Export to PDF</button>
-<p id="saveMessage"></p>
-</div>
-
+        <div class="card center">
+            <h3 id="avgText">Class Average: 0%</h3>
+            <canvas id="chart" height="80"></canvas>
+            <br>
+            <button onclick="manualSave()">💾 Save Data</button>
+            <button onclick="exportCSV()" style="background: #059669;">📊 Export Excel</button>
+            <button onclick="window.print()" style="background: #64748b;">🖨️ Print PDF</button>
+            <p id="saveMessage" style="color: green; font-weight: bold;"></p>
+        </div>
+    </div>
 </div>
 
 <script>
+let pupils = [];
 
-let pupils=[];
-
-/* STORAGE KEY */
-function key(){
-return subject.value+"-"+term.value;
+function enterClass() {
+    document.getElementById("homeScreen").classList.add("hidden");
+    document.getElementById("classScreen").classList.remove("hidden");
 }
 
-/* ADD STUDENT */
-function addStudent(){
-let name=document.getElementById("studentName").value.trim();
-let gender=document.getElementById("gender").value;
-
-if(!name) return alert("Enter student name");
-
-pupils.push({
-name:name,
-gender:gender,
-score:0
-});
-
-document.getElementById("studentName").value="";
-saveData();
-render();
+function key() {
+    return document.getElementById("subject").value + "-" + document.getElementById("term").value;
 }
 
-/* GRADE SYSTEM */
-function grade(score){
-if(score>=75)return {g:1,r:"Distinction",c:"grade-good"};
-if(score>=65)return {g:3,r:"Merit",c:"grade-mid"};
-if(score>=50)return {g:6,r:"Credit",c:"grade-mid"};
-if(score>=40)return {g:8,r:"Pass",c:"grade-mid"};
-return {g:9,r:"Fail",c:"grade-bad"};
+/* THE OFFICIAL ECZ 1-9 SCALE */
+function getECZGrade(score) {
+    if (score >= 75) return { g: 1, r: "Distinction", c: "grade-good" };
+    if (score >= 70) return { g: 2, r: "Distinction", c: "grade-good" };
+    if (score >= 65) return { g: 3, r: "Merit", c: "grade-mid" };
+    if (score >= 60) return { g: 4, r: "Merit", c: "grade-mid" };
+    if (score >= 55) return { g: 5, r: "Credit", c: "grade-mid" };
+    if (score >= 50) return { g: 6, r: "Credit", c: "grade-mid" };
+    if (score >= 45) return { g: 7, r: "Satisfactory", c: "grade-mid" };
+    if (score >= 40) return { g: 8, r: "Pass", c: "grade-mid" };
+    return { g: 9, r: "Fail", c: "grade-bad" };
 }
 
-/* UPDATE SCORE */
-function update(i,val){
-let s=parseInt(val)||0;
-s=Math.max(0,Math.min(100,s));
-pupils[i].score=s;
-saveData();
-render();
+function addStudent() {
+    let name = document.getElementById("studentName").value.trim();
+    let gender = document.getElementById("gender").value;
+    if (!name) return alert("Enter student name");
+
+    pupils.push({ name: name, gender: gender, score: 0 });
+    document.getElementById("studentName").value = "";
+    saveData();
+    render();
 }
 
-/* RENDER */
-function render(){
-table.innerHTML=pupils.map((p,i)=>{
-let g=grade(p.score);
-return `
-<tr>
-<td>${p.name}</td>
-<td>${p.gender}</td>
-<td><input type="number" value="${p.score}"
-oninput="update(${i},this.value)" style="width:70px"></td>
-<td class="${g.c}">${g.g}</td>
-<td>${g.r}</td>
-</tr>
-`;
-}).join("");
-
-drawChart();
+function deleteStudent(i) {
+    if(confirm("Remove this student?")) {
+        pupils.splice(i, 1);
+        saveData();
+        render();
+    }
 }
 
-/* SAVE */
-function saveData(){
-localStorage.setItem(key(),JSON.stringify(pupils));
+function update(i, val) {
+    let s = Math.max(0, Math.min(100, parseInt(val) || 0));
+    pupils[i].score = s;
+    saveData();
+    drawChart(); 
 }
 
-function manualSave(){
-saveData();
-document.getElementById("saveMessage").innerText="✔️ Data Saved!";
-setTimeout(()=>{document.getElementById("saveMessage").innerText="";},3000);
+function render() {
+    const tableBody = document.getElementById("table");
+    tableBody.innerHTML = pupils.map((p, i) => {
+        let res = getECZGrade(p.score);
+        return `
+            <tr>
+                <td>${p.name}</td>
+                <td>${p.gender}</td>
+                <td><input type="number" value="${p.score}" oninput="update(${i}, this.value)" style="width:60px"></td>
+                <td class="${res.c}">${res.g}</td>
+                <td>${res.r}</td>
+                <td><button class="btn-delete" onclick="deleteStudent(${i})">Del</button></td>
+            </tr>
+        `;
+    }).join("");
+    drawChart();
 }
 
-/* LOAD */
-function loadData(){
-let data=localStorage.getItem(key());
-if(data){
-pupils=JSON.parse(data);
-render();
-}else{
-pupils=[];
-table.innerHTML="";
-drawChart();
-}
+function saveData() { localStorage.setItem(key(), JSON.stringify(pupils)); }
+
+function manualSave() {
+    saveData();
+    document.getElementById("saveMessage").innerText = "✔ Saved!";
+    setTimeout(() => { document.getElementById("saveMessage").innerText = ""; }, 2000);
 }
 
-/* EXPORT CSV */
-function exportCSV(){
-let csv="Name,Gender,Score,Grade,Remark\n";
-pupils.forEach(p=>{
-let g=grade(p.score);
-csv+=${p.name},${p.gender},${p.score},${g.g},${g.r}\n;
-});
-let blob=new Blob([csv],{type:"text/csv"});
-let a=document.createElement("a");
-a.href=URL.createObjectURL(blob);
-a.download="class_report.csv";
-a.click();
+function loadData() {
+    let data = localStorage.getItem(key());
+    pupils = data ? JSON.parse(data) : [];
+    render();
 }
 
-/* CHART */
-function drawChart(){
-let ctx=chart.getContext("2d");
-ctx.clearRect(0,0,chart.width,chart.height);
-
-let avg=0;
-if(pupils.length){
-avg=pupils.reduce((a,b)=>a+b.score,0)/pupils.length;
+function exportCSV() {
+    let csv = "Name,Gender,Score,Grade,Remark\n";
+    pupils.forEach(p => {
+        let res = getECZGrade(p.score);
+        csv += `${p.name},${p.gender},${p.score},${res.g},${res.r}\n`;
+    });
+    let blob = new Blob([csv], { type: "text/csv" });
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `Class_Report_${key()}.csv`;
+    a.click();
 }
 
-ctx.fillStyle="#1e3a8a";
-ctx.fillRect(20,50,avg*3,30);
-ctx.fillStyle="black";
-ctx.fillText("Average: "+Math.round(avg)+"%",20,40);
+function drawChart() {
+    let canvas = document.getElementById("chart");
+    let ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let avg = pupils.length ? pupils.reduce((a, b) => a + b.score, 0) / pupils.length : 0;
+    
+    document.getElementById("avgText").innerText = "Class Average: " + Math.round(avg) + "%";
+    ctx.fillStyle = "#e2e8f0";
+    ctx.fillRect(0, 10, 300, 30);
+    ctx.fillStyle = avg >= 40 ? "#1e3a8a" : "#ef4444";
+    ctx.fillRect(0, 10, avg * 3, 30);
 }
 
-/* LOAD ON START */
-window.onload=loadData;
-
+window.onload = loadData;
 </script>
 
 </body>
